@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack - Keuangan Pribadi</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --danger:#ef4444; --border:#334155; }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:16px; }
+    .wrap { max-width:760px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+    h1 { margin:0; font-size:22px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:2px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .label { font-size:12px; color:var(--muted); }
+    .val { font-size:18px; font-weight:700; margin-top:4px; }
+    .pos { color:var(--accent); } .neg { color:var(--danger); }
+    form { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    input,select,button { width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--border); background:#0b1220; color:var(--text); font-size:14px; }
+    button { background:var(--accent); color:#052e16; font-weight:700; border:none; cursor:pointer; grid-column:span 2; }
+    .filters { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+    .filters input, .filters select { flex:1; min-width:140px; }
+    .tools { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+    .tools button, .tools label { flex:1; min-width:120px; text-align:center; background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:600; padding:10px 12px; border-radius:10px; cursor:pointer; font-size:13px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+    .del { background:transparent; color:var(--danger); border:1px solid var(--danger); padding:4px 8px; border-radius:8px; width:auto; font-size:12px; }
+    @media (max-width:560px){ .grid{grid-template-columns:1fr;} form{grid-template-columns:1fr;} button{grid-column:span 1;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>FinTrack</h1>
+        <div class="sub">Pemasukan & pengeluaran pribadi (tersimpan di browser)</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="label">Saldo</div><div class="val" id="saldo">Rp0</div></div>
+      <div class="card"><div class="label">Pemasukan</div><div class="val pos" id="masuk">Rp0</div></div>
+      <div class="card"><div class="label">Pengeluaran</div><div class="val neg" id="keluar">Rp0</div></div>
+    </div>
+
+    <form id="form" class="card">
+      <select id="tipe">
+        <option value="masuk">Pemasukan</option>
+        <option value="keluar">Pengeluaran</option>
+      </select>
+      <input id="nominal" type="number" placeholder="Nominal (contoh: 50000)" required min="1" />
+      <select id="kategori">
+        <option>GrabBike</option>
+        <option>Bensin / Servis</option>
+        <option>Makan / Minum</option>
+        <option>Sekolah / Kebutuhan</option>
+        <option>Tabungan / DCA</option>
+        <option>Lainnya</option>
+      </select>
+      <input id="catatan" type="text" placeholder="Catatan singkat" />
+      <button type="submit">+ Simpan Transaksi</button>
+    </form>
+
+    <div class="filters">
+      <input id="cari" type="text" placeholder="Cari catatan..." oninput="render()" />
+      <select id="filterTipe" onchange="render()">
+        <option value="all">Semua Tipe</option>
+        <option value="masuk">Pemasukan</option>
+        <option value="keluar">Pengeluaran</option>
+      </select>
+    </div>
+
+    <div class="tools">
+      <button type="button" onclick="exportJSON()">Backup JSON</button>
+      <label for="importFile">Import JSON</label>
+      <input id="importFile" type="file" accept=".json" style="display:none" onchange="importJSON(event)" />
+      <button type="button" onclick="resetData()">Hapus Semua</button>
+    </div>
+
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Kategori</th><th>Catatan</th><th>Nominal</th><th></th></tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'fintrack_data_v1';
+    let data = JSON.parse(localStorage.getItem(KEY) || '[]');
+    const fmt = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+    function save(){ localStorage.setItem(KEY, JSON.stringify(data)); render(); }
+
+    function render(){
+      const m = data.filter(x=>x.tipe==='masuk').reduce((a,b)=>a+b.nominal,0);
+      const k = data.filter(x=>x.tipe==='keluar').reduce((a,b)=>a+b.nominal,0);
+      document.getElementById('masuk').textContent = fmt(m);
+      document.getElementById('keluar').textContent = fmt(k);
+      document.getElementById('saldo').textContent = fmt(m - k);
+
+      const q = (document.getElementById('cari').value || '').toLowerCase().trim();
+      const ft = document.getElementById('filterTipe').value;
+      const filtered = data
+        .map((x, idx) => ({ ...x, idx }))
+        .filter(x => (ft === 'all' || x.tipe === ft) && (!q || (x.catatan || '').toLowerCase().includes(q) || x.kategori.toLowerCase().includes(q)));
+
+      const tb = document.getElementById('list');
+      tb.innerHTML = filtered.map(x => `
+        <tr>
+          <td>${x.tgl}</td>
+          <td>${x.kategori}</td>
+          <td>${x.catatan || '-'}</td>
+          <td class="${x.tipe==='masuk'?'pos':'neg'}">${x.tipe==='masuk'?'+':'-'}${fmt(x.nominal)}</td>
+          <td><button class="del" onclick="delItem(${x.idx})">Hapus</button></td>
+        </tr>`).join('') || '<tr><td colspan="5" style="color:#94a3b8">Belum ada transaksi cocok.</td></tr>';
+    }
+
+    document.getElementById('form').addEventListener('submit', e => {
+      e.preventDefault();
+      data.unshift({
+        tgl: new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short'}),
+        tipe: document.getElementById('tipe').value,
+        nominal: Number(document.getElementById('nominal').value),
+        kategori: document.getElementById('kategori').value,
+        catatan: document.getElementById('catatan').value.trim()
+      });
+      e.target.reset();
+      save();
+    });
+
+    function delItem(i){ data.splice(i,1); save(); }
+    function resetData(){ if(confirm('Hapus semua data?')){ data=[]; save(); } }
+
+    function exportJSON(){
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+      a.download = 'fintrack-backup.json';
+      a.click();
+    }
+
+    function importJSON(e){
+      const f = e.target.files[0];
+      if(!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          if(Array.isArray(parsed)){ data = parsed; save(); alert('Data berhasil di-import.'); }
+          else alert('Format JSON tidak valid.');
+        } catch { alert('File JSON rusak.'); }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    }
+
+    render();
+  </script>
+</body>
+</html>
