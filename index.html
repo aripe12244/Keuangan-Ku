@@ -8,7 +8,7 @@
     :root {
       --bg-outer: linear-gradient(135deg, #e7e4f6 0%, #d8e5f5 50%, #ece6f8 100%);
       --bg-app: linear-gradient(180deg, #eef2ff 0%, #dce7f7 100%);
-      --surface: rgba(255, 255, 255, 0.88);
+      --surface: rgba(255, 255, 255, 0.9);
       --text-main: #0f172a;
       --text-muted: #64748b;
       --border: rgba(148, 163, 184, 0.25);
@@ -38,12 +38,12 @@
     .app-shell {
       width: 100%;
       max-width: 400px;
-      height: 780px;
+      height: 760px;
       max-height: 96vh;
       border-radius: 36px;
       background: var(--bg-app);
       box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -266,11 +266,13 @@
     .del-btn {
       background: transparent;
       border: none;
-      color: #94a3b8;
+      color: #cbd5e1;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 18px;
       padding: 4px;
       margin-left: 10px;
+      display: grid;
+      place-items: center;
     }
     .del-btn:hover { color: var(--red-text); }
 
@@ -439,15 +441,15 @@
       <section class="view active" id="view-home">
         <div class="hero">
           <div class="hero-label">Total Keuangan</div>
-          <div class="hero-balance" id="totalBalance">Rp 24.850.700</div>
+          <div class="hero-balance" id="totalBalance">Rp 0</div>
           <div class="mini-stats">
             <div class="mini-box in">
               <div class="mini-title">Pemasukan</div>
-              <div class="mini-val" id="incomeStat">▲ +3,1% • Rp 770.000</div>
+              <div class="mini-val" id="incomeStat">▲ +0,0% • Rp 0</div>
             </div>
             <div class="mini-box out">
               <div class="mini-title">Pengeluaran</div>
-              <div class="mini-val" id="expenseStat">▼ -1,4% • Rp 329.390</div>
+              <div class="mini-val" id="expenseStat">▼ 0,0% • Rp 0</div>
             </div>
           </div>
         </div>
@@ -529,7 +531,8 @@
       </div>
       <div class="form-group">
         <label>Jumlah</label>
-        <input type="number" id="txAmount" placeholder="Contoh: 50000" required />
+        <input type="text" id="txAmountDisplay" placeholder="Contoh: 20.000" required />
+        <input type="hidden" id="txAmount" value="" />
       </div>
       <button class="submit-btn" id="saveTxBtn" type="button">Simpan Transaksi</button>
       <button class="pill-btn" id="closeModal" type="button" style="background:#f1f5f9;border:0;">Batal</button>
@@ -540,15 +543,11 @@
     const USD_RATE = 16000;
     const state = {
       currency: "IDR",
-      balanceIDR: 24850700,
-      incomeIDR: 770000,
-      expenseIDR: 329390,
+      balanceIDR: 0,
+      incomeIDR: 0,
+      expenseIDR: 0,
       modalType: "income",
-      tx: [
-        { id: 1, label: "Belanja Harian", time: "2j lalu", amtIDR: -199900 },
-        { id: 2, label: "Langganan Digital", time: "1h lalu", amtIDR: -54990 },
-        { id: 3, label: "Gaji Freelance", time: "3j lalu", amtIDR: 250000 }
-      ]
+      tx: []
     };
 
     const fmt = (idr) => {
@@ -568,8 +567,13 @@
         ? `$${(state.balanceIDR/USD_RATE).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2})}` 
         : `Rp ${state.balanceIDR.toLocaleString("id-ID")}`;
         
-      document.getElementById("incomeStat").textContent = `▲ +3,1% • ${fmt(state.incomeIDR).replace("+", "")}`;
-      document.getElementById("expenseStat").textContent = `▼ -1,4% • ${fmt(state.expenseIDR).replace("+", "")}`;
+      document.getElementById("incomeStat").textContent = `▲ +0,0% • ${fmt(state.incomeIDR).replace("+", "")}`;
+      document.getElementById("expenseStat").textContent = `▼ 0,0% • ${fmt(state.expenseIDR).replace("+", "")}`;
+
+      if (state.tx.length === 0) {
+        document.getElementById("homeTxList").innerHTML = '<div style="color:#94a3b8; text-align:center; padding: 20px 0; font-size: 13px;">Belum ada transaksi</div>';
+        return;
+      }
 
       const listHtml = state.tx.map((item) => {
         const isInc = item.amtIDR >= 0;
@@ -581,7 +585,7 @@
             </div>
             <div style="display:flex; align-items:center;">
               <span class="tx-amt ${isInc ? 'amt-inc' : 'amt-exp'}">${fmt(item.amtIDR)}</span>
-              <button class="del-btn" onclick="deleteTx(${item.id})" title="Hapus">✕</button>
+              <button class="del-btn" onclick="deleteTx(${item.id})" title="Hapus">🗑️</button>
             </div>
           </div>
         `;
@@ -598,7 +602,7 @@
       if (item.amtIDR >= 0) {
         state.incomeIDR -= item.amtIDR;
       } else {
-        state.expenseIDR += item.amtIDR;
+        state.expenseIDR -= Math.abs(item.amtIDR);
       }
       
       state.tx = state.tx.filter(t => t.id !== id);
@@ -620,6 +624,21 @@
     currencySelect.addEventListener("change", (e) => {
       state.currency = e.target.value;
       render();
+    });
+
+    // Auto format input number
+    const txAmountDisplay = document.getElementById("txAmountDisplay");
+    const txAmount = document.getElementById("txAmount");
+
+    txAmountDisplay.addEventListener("input", (e) => {
+      let val = e.target.value.replace(/[^0-9]/g, '');
+      if (val !== "") {
+        txAmount.value = val;
+        txAmountDisplay.value = parseInt(val, 10).toLocaleString("id-ID");
+      } else {
+        txAmount.value = "";
+        txAmountDisplay.value = "";
+      }
     });
 
     // Profile name & photo
@@ -676,7 +695,7 @@
 
     document.getElementById("saveTxBtn").addEventListener("click", () => {
       const label = document.getElementById("txName").value.trim();
-      const amount = parseFloat(document.getElementById("txAmount").value);
+      const amount = parseFloat(txAmount.value);
       if (!label || isNaN(amount) || amount <= 0) return;
 
       const amtIDR = state.modalType === "income" ? amount : -amount;
@@ -692,7 +711,8 @@
       else state.expenseIDR += Math.abs(amtIDR);
 
       document.getElementById("txName").value = "";
-      document.getElementById("txAmount").value = "";
+      txAmountDisplay.value = "";
+      txAmount.value = "";
       modal.classList.remove("open");
       render();
     });
@@ -706,7 +726,6 @@
 
     document.getElementById("openHistory").addEventListener("click", () => {
         alert("Riwayat transaksi sudah ditampilkan langsung di bawah.");
-    });
 
     render();
   </script>
