@@ -6,16 +6,16 @@
   <title>KeuanganKu</title>
   <style>
     :root {
-      --bg-page: #dfe3f2;
-      --phone-bg: #0c0f16;
-      --card-dark: rgba(24, 28, 38, 0.88);
-      --card-light: rgba(255, 255, 255, 0.84);
-      --text-dark: #0f172a;
+      --bg-outer: linear-gradient(135deg, #e7e4f6 0%, #d8e5f5 50%, #ece6f8 100%);
+      --bg-app: linear-gradient(180deg, #eef2ff 0%, #dce7f7 100%);
+      --surface: rgba(255, 255, 255, 0.86);
+      --text-main: #0f172a;
       --text-muted: #64748b;
-      --text-light: #f8fafc;
-      --accent-green: #16a34a;
-      --accent-red: #dc2626;
       --border: rgba(148, 163, 184, 0.25);
+      --green-bg: rgba(22, 163, 74, 0.14);
+      --green-text: #15803d;
+      --red-bg: rgba(220, 38, 38, 0.14);
+      --red-text: #b91c1c;
     }
 
     * {
@@ -27,78 +27,100 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(135deg, #e7e4f6 0%, #d8e5f5 50%, #ece6f8 100%);
+      background: var(--bg-outer);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
 
-    .showcase {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .phone {
-      width: 360px;
-      min-height: 720px;
-      border-radius: 44px;
-      padding: 16px;
-      background: var(--phone-bg);
-      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28), inset 0 0 0 2px #334155;
+    .app-shell {
+      width: 100%;
+      max-width: 400px;
+      height: 760px;
+      max-height: 94vh;
+      border-radius: 36px;
+      background: var(--bg-app);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.7);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      position: relative;
+      overflow: hidden;
     }
 
-    .status-bar {
+    .topbar {
+      padding: 18px 20px 10px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 4px 12px;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .currency-pill {
       font-size: 12px;
-      font-weight: 600;
-      color: #cbd5e1;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text-main);
     }
 
-    .phone--light {
-      background: linear-gradient(180deg, #eef2ff 0%, #dce7f7 100%);
-      color: var(--text-dark);
+    .views {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
     }
 
-    .phone--light .status-bar {
-      color: var(--text-dark);
+    .view {
+      display: none;
+      height: 100%;
+      padding: 6px 18px 14px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .view.active {
+      display: flex;
     }
 
     /* Hero + Floating Money */
-    .hero-card {
+    .hero {
       position: relative;
-      overflow: hidden;
       border-radius: 26px;
       padding: 18px;
-      background: radial-gradient(circle at 20% 15%, #2b4c7e 0%, #111827 55%, #090d16 100%);
-      color: var(--text-light);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at 15% 15%, #3b82f6 0%, #312e81 48%, #0f172a 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-greeting {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-bottom: 4px;
     }
 
     .hero-label {
       font-size: 12px;
       color: #cbd5e1;
-      margin-bottom: 4px;
     }
 
     .hero-balance {
       font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.5px;
-      margin-bottom: 12px;
+      margin: 2px 0 12px;
+      position: relative;
+      z-index: 2;
     }
 
-    .stats-row {
+    .mini-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
@@ -106,83 +128,81 @@
       z-index: 2;
     }
 
-    .stat-box {
+    .mini-box {
       border-radius: 14px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .stat-box--in {
-      background: rgba(22, 163, 74, 0.18);
+    .mini-box.in {
+      background: rgba(34, 197, 94, 0.22);
     }
 
-    .stat-box--out {
-      background: rgba(220, 38, 38, 0.18);
+    .mini-box.out {
+      background: rgba(239, 68, 68, 0.22);
     }
 
-    .stat-val {
+    .mini-title {
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+    .mini-val {
       font-size: 12px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      margin-top: 1px;
     }
 
-    .stat-sub {
-      font-size: 10px;
-      opacity: 0.85;
-      margin-top: 2px;
-    }
-
-    .money-stage {
+    .float-layer {
       position: relative;
-      height: 126px;
-      border-radius: 24px;
+      height: 112px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(14, 165, 233, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.55);
       overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.95) 72%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
 
     .bill {
       position: absolute;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 10px;
+      font-size: 12px;
       font-weight: 800;
-      font-size: 13px;
       color: #ecfdf5;
       background: linear-gradient(135deg, #10b981, #047857);
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
-      animation: floatBill 4.5s ease-in-out infinite;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.28);
+      animation: floaty 4.2s ease-in-out infinite;
     }
 
-    .bill.b1 { left: 16%; top: 16px; transform: rotate(-14deg); animation-delay: 0s; }
-    .bill.b2 { right: 16%; top: 24px; transform: rotate(16deg); animation-delay: -1.4s; }
+    .bill.b1 { left: 12%; top: 14px; animation-delay: 0s; }
+    .bill.b2 { right: 12%; top: 20px; animation-delay: -1.6s; }
+
     .coin {
       position: absolute;
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #fde047, #ca8a04);
-      color: #422006;
-      font-weight: 900;
-      font-size: 13px;
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 18px rgba(250, 204, 21, 0.35);
-      animation: floatBill 3.8s ease-in-out infinite;
+      font-size: 11px;
+      font-weight: 900;
+      color: #422006;
+      background: linear-gradient(145deg, #fef08a, #ca8a04);
+      box-shadow: 0 6px 14px rgba(202, 138, 4, 0.3);
+      animation: floaty 3.5s ease-in-out infinite;
     }
 
-    .coin.c1 { left: 36%; top: 10px; animation-delay: -0.7s; }
-    .coin.c2 { right: 34%; top: 48px; animation-delay: -2.2s; }
+    .coin.c1 { left: 36%; top: 10px; animation-delay: -0.9s; }
+    .coin.c2 { right: 34%; top: 38px; animation-delay: -2.1s; }
 
-    @keyframes floatBill {
-      0%, 100% { transform: translateY(0px) rotate(-6deg); }
-      50% { transform: translateY(-8px) rotate(6deg); }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-7px) rotate(5deg); }
     }
 
     .history-btn {
@@ -191,59 +211,60 @@
       width: 100%;
       border: none;
       border-radius: 999px;
-      padding: 12px 18px;
-      font-size: 14px;
+      padding: 10px 16px;
+      font-size: 13px;
       font-weight: 700;
-      background: #e2e8f0;
-      color: #0f172a;
+      background: #0f172a;
+      color: #fff;
       cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
     }
 
     .tx-card {
       flex: 1;
-      border-radius: 26px;
-      padding: 16px;
-      background: rgba(238, 242, 255, 0.96);
-      color: var(--text-dark);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      min-height: 0;
     }
 
-    .tx-title {
-      font-size: 13px;
+    .section-title {
+      font-size: 12px;
       font-weight: 700;
-      color: #334155;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
 
-    .tx-item {
+    .tx-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 4px;
+      padding: 7px 0;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
     }
 
-    .tx-item:last-child { border-bottom: none; }
-    .tx-sub { font-size: 11px; color: var(--text-muted); }
-    .tx-amt { font-weight: 700; color: var(--accent-red); }
+    .tx-row:last-child { border-bottom: none; }
+    .tx-meta { font-size: 11px; color: var(--text-muted); }
+    .tx-neg { font-weight: 700; color: var(--red-text); }
 
-    /* Right phone: Profile & Settings */
-    .profile-card {
-      background: var(--card-light);
-      border-radius: 24px;
-      padding: 16px;
+    /* Settings View */
+    .profile-box {
       display: flex;
       align-items: center;
       gap: 12px;
-      border: 1px solid var(--border);
     }
 
     .avatar-wrap {
       position: relative;
-      width: 58px;
-      height: 58px;
+      width: 62px;
+      height: 62px;
       flex-shrink: 0;
     }
 
@@ -255,12 +276,12 @@
       border: 2px solid #fff;
     }
 
-    .avatar-btn {
+    .cam-btn {
       position: absolute;
       right: -2px;
       bottom: -2px;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: none;
       background: #0f172a;
@@ -269,86 +290,100 @@
       cursor: pointer;
     }
 
-    .profile-meta { flex: 1; }
-    .name-input {
+    .name-field {
       width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-dark);
-      padding: 2px 6px;
-      border-radius: 8px;
-    }
-    .name-input:focus {
-      outline: none;
+      border: 1px solid var(--border);
       background: #fff;
-      border-color: #94a3b8;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
     }
 
-    .edit-btn {
-      margin-top: 6px;
+    .save-btn {
+      margin-top: 8px;
       border: none;
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 7px 14px;
       font-size: 12px;
-      font-weight: 600;
-      background: #2563eb;
+      font-weight: 700;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
       color: #fff;
       cursor: pointer;
     }
 
-    .group-card {
-      background: var(--card-light);
-      border-radius: 22px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .group-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .row-item {
+    .setting-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
       font-size: 13px;
       font-weight: 600;
+      color: var(--text-main);
     }
 
-    select, .ghost-btn {
+    .setting-row:last-child { border-bottom: none; }
+
+    select, .pill-btn {
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
-      padding: 5px 10px;
+      padding: 6px 10px;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text-dark);
+      font-weight: 700;
+      color: var(--text-main);
       cursor: pointer;
     }
 
-    .modal-history {
+    /* Bottom 2-Tab Bar */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 16px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: #fff;
+    }
+
+    /* History Modal */
+    .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.5);
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      padding: 18px;
+      z-index: 40;
     }
-    .modal-history.open { display: flex; }
-    .modal-box {
+
+    .modal.open { display: flex; }
+
+    .modal-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 360px;
       background: #fff;
       border-radius: 24px;
       padding: 18px;
@@ -356,96 +391,98 @@
   </style>
 </head>
 <body>
-  <div class="showcase">
-    <!-- Layar 1: Ringkasan & Histori -->
-    <section class="phone">
-      <div class="status-bar">
-        <span>9:41</span>
-        <span>5G • 100%</span>
-      </div>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">KeuanganKu</div>
+      <div class="currency-pill" id="currencyBadge">Rp (IDR)</div>
+    </header>
 
-      <div class="hero-card">
-        <div class="hero-label">Total Keuangan</div>
-        <div class="hero-balance" id="totalBalance">Rp 24.850.700</div>
-        <div class="stats-row">
-          <div class="stat-box stat-box--in">
-            <div class="stat-val" id="incomeVal">▲ +3,1%</div>
-            <div class="stat-sub" id="incomeAmt">Pemasukan</div>
+    <div class="views">
+      <!-- TAB 1: BERANDA -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-greeting">Halo, <span id="greetingName">Arip Pratama</span></div>
+          <div class="hero-label">Total Keuangan</div>
+          <div class="hero-balance" id="totalBalance">Rp 24.850.700</div>
+          <div class="mini-stats">
+            <div class="mini-box in">
+              <div class="mini-title">Pemasukan</div>
+              <div class="mini-val" id="incomeStat">▲ +3,1% • Rp 770.000</div>
+            </div>
+            <div class="mini-box out">
+              <div class="mini-title">Pengeluaran</div>
+              <div class="mini-val" id="expenseStat">▼ -1,4% • Rp 329.390</div>
+            </div>
           </div>
-          <div class="stat-box stat-box--out">
-            <div class="stat-val" id="expenseVal">▼ -1,4%</div>
-            <div class="stat-sub" id="expenseAmt">Pengeluaran</div>
+        </div>
+
+        <div class="float-layer">
+          <div class="bill b1">IDR / USD</div>
+          <div class="bill b2">CASH</div>
+          <div class="coin c1">Rp</div>
+          <div class="coin c2">$</div>
+          <button class="history-btn" id="openHistory" type="button">Histori</button>
+        </div>
+
+        <div class="card tx-card">
+          <div class="section-title">Histori Terbaru</div>
+          <div id="homeTxList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PENGATURAN -->
+      <section class="view" id="view-settings">
+        <div class="card">
+          <div class="section-title">Profil</div>
+          <div class="profile-box">
+            <div class="avatar-wrap">
+              <img id="avatarPreview" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="Foto Profil" />
+              <button class="cam-btn" id="pickAvatar" type="button" title="Ganti Foto">📷</button>
+              <input type="file" id="avatarFile" accept="image/*" hidden />
+            </div>
+            <div style="flex:1;">
+              <input id="nameInput" class="name-field" type="text" value="Arip Pratama" aria-label="Nama Profil" />
+              <button class="save-btn" id="saveProfile" type="button">Edit Profil</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="money-stage">
-        <div class="bill b1">IDR / USD</div>
-        <div class="bill b2">CASH</div>
-        <div class="coin c1">Rp</div>
-        <div class="coin c2">$</div>
-        <button class="history-btn" id="openHistoryBtn" type="button">Histori</button>
-      </div>
-
-      <div class="tx-card">
-        <div class="tx-title">Transaksi Terbaru</div>
-        <div id="txList"></div>
-      </div>
-    </section>
-
-    <!-- Layar 2: Profil & Preferensi -->
-    <section class="phone phone--light">
-      <div class="status-bar">
-        <span>9:41</span>
-        <span>5G • 100%</span>
-      </div>
-
-      <div class="profile-card">
-        <div class="avatar-wrap">
-          <img id="avatarImg" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="Foto Profil" />
-          <button class="avatar-btn" id="pickAvatarBtn" type="button" title="Ganti Foto">📷</button>
-          <input type="file" id="avatarInput" accept="image/*" hidden />
+        <div class="card">
+          <div class="section-title">Preferensi</div>
+          <div class="setting-row">
+            <span>Mata Uang</span>
+            <select id="currencySelect" aria-label="Pilihan Mata Uang">
+              <option value="IDR" selected>Rp (Rupiah)</option>
+              <option value="USD">USD (Dolar)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <span>Notifikasi</span>
+            <button class="pill-btn" id="notifBtn" type="button">Aktif</button>
+          </div>
         </div>
-        <div class="profile-meta">
-          <input id="profileName" class="name-input" type="text" value="Arip Pratama" aria-label="Nama Pengguna" />
-          <button class="edit-btn" id="saveProfileBtn" type="button">Edit Profil</button>
+
+        <div class="card">
+          <div class="section-title">Lainnya</div>
+          <div class="setting-row"><span>Keamanan</span><span>›</span></div>
+          <div class="setting-row"><span>Tentang Aplikasi</span><span>›</span></div>
         </div>
-      </div>
+      </section>
+    </div>
 
-      <div class="group-card">
-        <div class="group-label">Akun</div>
-        <div class="row-item"><span>Profil</span><span>›</span></div>
-        <div class="row-item"><span>Keamanan</span><span>›</span></div>
-      </div>
+    <!-- 2 TAB BAR -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button class="nav-btn active" data-target="view-home" type="button">🏠 Beranda</button>
+      <button class="nav-btn" data-target="view-settings" type="button">⚙️ Pengaturan</button>
+    </nav>
+  </main>
 
-      <div class="group-card">
-        <div class="group-label">Preferensi</div>
-        <div class="row-item">
-          <span>Notifikasi</span>
-          <button class="ghost-btn" id="notifToggle" type="button">Aktif</button>
-        </div>
-        <div class="row-item">
-          <span>Mata Uang</span>
-          <select id="currencySelect" aria-label="Pilih Mata Uang">
-            <option value="IDR" selected>Rp (Rupiah)</option>
-            <option value="USD">USD (Dolar)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="group-card">
-        <div class="group-label">App</div>
-        <div class="row-item"><span>Dukungan</span><span>›</span></div>
-        <div class="row-item"><span>Tentang</span><span>›</span></div>
-      </div>
-    </section>
-  </div>
-
-  <div class="modal-history" id="historyModal">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong>Riwayat Transaksi</strong>
-        <button class="ghost-btn" id="closeHistoryBtn" type="button">Tutup</button>
+  <!-- MODAL HISTORI -->
+  <div class="modal" id="historyModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong>Histori Transaksi</strong>
+        <button class="pill-btn" id="closeHistory" type="button">Tutup</button>
       </div>
       <div id="modalTxList"></div>
     </div>
@@ -456,84 +493,111 @@
     const state = {
       currency: "IDR",
       balanceIDR: 24850700,
-      transactions: [
-        { title: "Belanja Harian", time: "2h ago", amountIDR: -199900 },
-        { title: "Langganan Musik", time: "1d ago", amountIDR: -54990 },
-        { title: "Kebutuhan Rumah", time: "2d ago", amountIDR: -74500 }
+      incomeIDR: 770000,
+      expenseIDR: 329390,
+      tx: [
+        { label: "Belanja Harian", time: "2j lalu", amtIDR: -199900 },
+        { label: "Langganan Digital", time: "1h lalu", amtIDR: -54990 },
+        { label: "Kebutuhan Rumah", time: "2h lalu", amtIDR: -74500 }
       ]
     };
 
-    const totalBalanceEl = document.getElementById("totalBalance");
-    const txListEl = document.getElementById("txList");
-    const modalTxListEl = document.getElementById("modalTxList");
-    const currencySelect = document.getElementById("currencySelect");
-    const profileNameInput = document.getElementById("profileName");
-    const saveProfileBtn = document.getElementById("saveProfileBtn");
-    const avatarInput = document.getElementById("avatarInput");
-    const avatarImg = document.getElementById("avatarImg");
-    const pickAvatarBtn = document.getElementById("pickAvatarBtn");
-    const notifToggle = document.getElementById("notifToggle");
-    const historyModal = document.getElementById("historyModal");
-
-    function formatMoney(amountIDR) {
+    const fmt = (idr, signed = false) => {
+      const neg = idr < 0;
+      const abs = Math.abs(idr);
+      const prefix = neg ? "-" : (signed ? "+" : "");
       if (state.currency === "USD") {
-        const val = amountIDR / USD_RATE;
-        return (val < 0 ? "-" : "") + "$" + Math.abs(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const usd = abs / USD_RATE;
+        return `${prefix}$${usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       }
-      return (amountIDR < 0 ? "-" : "") + "Rp " + Math.abs(amountIDR).toLocaleString("id-ID");
-    }
+      return `${prefix}Rp ${abs.toLocaleString("id-ID")}`;
+    };
 
     function render() {
-      totalBalanceEl.textContent = formatMoney(state.balanceIDR);
-      const html = state.transactions.map((t) => `
-        <div class="tx-item">
+      document.getElementById("currencyBadge").textContent = state.currency === "USD" ? "USD ($)" : "Rp (IDR)";
+      document.getElementById("totalBalance").textContent = fmt(state.balanceIDR);
+      document.getElementById("incomeStat").textContent = `▲ +3,1% • ${fmt(state.incomeIDR)}`;
+      document.getElementById("expenseStat").textContent = `▼ -1,4% • ${fmt(state.expenseIDR)}`;
+
+      const listHtml = state.tx.map((item) => `
+        <div class="tx-row">
           <div>
-            <div>${t.title}</div>
-            <div class="tx-sub">${t.time}</div>
+            <div>${item.label}</div>
+            <div class="tx-meta">${item.time}</div>
           </div>
-          <div class="tx-amt">${formatMoney(t.amountIDR)}</div>
+          <div class="tx-neg">${fmt(item.amtIDR, true)}</div>
         </div>
       `).join("");
-      txListEl.innerHTML = html;
-      modalTxListEl.innerHTML = html;
+
+      document.getElementById("homeTxList").innerHTML = listHtml;
+      document.getElementById("modalTxList").innerHTML = listHtml;
     }
 
+    // Switch 2 tabs
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.target).classList.add("active");
+      });
+    });
+
+    // Currency
+    const currencySelect = document.getElementById("currencySelect");
     currencySelect.addEventListener("change", (e) => {
       state.currency = e.target.value;
       render();
     });
 
-    saveProfileBtn.addEventListener("click", () => {
-      profileNameInput.focus();
-      const clean = profileNameInput.value.trim();
-      if (clean) localStorage.setItem("keuanganku_name", clean);
-      saveProfileBtn.textContent = "Tersimpan";
-      setTimeout(() => (saveProfileBtn.textContent = "Edit Profil"), 1200);
+    // Profile name & photo
+    const nameInput = document.getElementById("nameInput");
+    const greetingName = document.getElementById("greetingName");
+    const saveProfile = document.getElementById("saveProfile");
+    const avatarFile = document.getElementById("avatarFile");
+    const avatarPreview = document.getElementById("avatarPreview");
+
+    saveProfile.addEventListener("click", () => {
+      nameInput.focus();
+      const val = nameInput.value.trim();
+      if (val) {
+        greetingName.textContent = val;
+        localStorage.setItem("keuanganku_name", val);
+      }
+      saveProfile.textContent = "Tersimpan";
+      setTimeout(() => (saveProfile.textContent = "Edit Profil"), 1200);
     });
 
-    pickAvatarBtn.addEventListener("click", () => avatarInput.click());
-    avatarInput.addEventListener("change", (e) => {
+    document.getElementById("pickAvatar").addEventListener("click", () => avatarFile.click());
+    avatarFile.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        avatarImg.src = reader.result;
+        avatarPreview.src = reader.result;
         localStorage.setItem("keuanganku_avatar", reader.result);
       };
       reader.readAsDataURL(file);
     });
 
-    notifToggle.addEventListener("click", () => {
-      notifToggle.textContent = notifToggle.textContent === "Aktif" ? "Nonaktif" : "Aktif";
+    // Notification toggle
+    const notifBtn = document.getElementById("notifBtn");
+    notifBtn.addEventListener("click", () => {
+      notifBtn.textContent = notifBtn.textContent === "Aktif" ? "Nonaktif" : "Aktif";
     });
 
-    document.getElementById("openHistoryBtn").addEventListener("click", () => historyModal.classList.add("open"));
-    document.getElementById("closeHistoryBtn").addEventListener("click", () => historyModal.classList.remove("open"));
+    // Modal
+    const historyModal = document.getElementById("historyModal");
+    document.getElementById("openHistory").addEventListener("click", () => historyModal.classList.add("open"));
+    document.getElementById("closeHistory").addEventListener("click", () => historyModal.classList.remove("open"));
 
     const savedName = localStorage.getItem("keuanganku_name");
     const savedAvatar = localStorage.getItem("keuanganku_avatar");
-    if (savedName) profileNameInput.value = savedName;
-    if (savedAvatar) avatarImg.src = savedAvatar;
+    if (savedName) {
+      nameInput.value = savedName;
+      greetingName.textContent = savedName;
+    }
+    if (savedAvatar) avatarPreview.src = savedAvatar;
 
     render();
   </script>
