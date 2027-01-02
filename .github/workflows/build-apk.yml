@@ -35,7 +35,22 @@ jobs:
                     <p>Memuat KeuanganKu...</p>
 
           EOF
+          
+                    cat <<'EOF' > capacitor.config.json
+          {
+            "appId": "com.aripe12244.keuanganku",
+            "appName": "KeuanganKu",
+            "webDir": "www",
+            "server": {
+              "url": "https://aripe12244.github.io/Keuangan-Ku/",
+              "cleartext": false
+            }
+          }
+          EOF
           npx cap add android
+          npx cap sync android
+
+         
 
       - name: Build APK
         run: |
