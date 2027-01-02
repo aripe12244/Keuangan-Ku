@@ -6,538 +6,536 @@
   <title>KeuanganKu</title>
   <style>
     :root {
-      --bg-color: #ffffff;
-      --surface: #ffffff;
-      --card-bg: #16a34a;
-      --text-main: #111827;
-      --text-muted: #6b7280;
-      --text-light: #ffffff;
-      --accent: #16a34a;
-      --income: #16a34a;
-      --expense: #dc2626;
-      --border: #e5e7eb;
+      --bg-page: #dfe3f2;
+      --phone-bg: #0c0f16;
+      --card-dark: rgba(24, 28, 38, 0.88);
+      --card-light: rgba(255, 255, 255, 0.84);
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #f8fafc;
+      --accent-green: #16a34a;
+      --accent-red: #dc2626;
+      --border: rgba(148, 163, 184, 0.25);
     }
 
-    [data-theme="yellow"] { --bg-color: #fef9c3; --surface: #fefce8; --text-main: #1c1917; --text-muted: #57534e; }
-    [data-theme="orange"] { --bg-color: #ffedd5; --surface: #fff7ed; --text-main: #431407; --text-muted: #7c2d12; }
-    [data-theme="blue"]   { --bg-color: #e0f2fe; --surface: #f0f9ff; --text-main: #0c4a6e; --text-muted: #0369a1; }
-    [data-theme="dark"]   { --bg-color: #0f172a; --surface: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --border: #334155; }
-
-    [data-card="green"]  { --card-bg: #16a34a; }
-    [data-card="blue"]   { --card-bg: #0284c7; }
-    [data-card="purple"] { --card-bg: #7c3aed; }
-    [data-card="amber"]  { --card-bg: #d97706; }
-    [data-card="slate"]  { --card-bg: #334155; }
-
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 16px 16px 96px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .container { max-width: 520px; margin: 0 auto; }
 
-    .topbar {
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e7e4f6 0%, #d8e5f5 50%, #ece6f8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .phone {
+      width: 360px;
+      min-height: 720px;
+      border-radius: 44px;
+      padding: 16px;
+      background: var(--phone-bg);
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28), inset 0 0 0 2px #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-    }
-    .topbar h1 { font-size: 20px; margin: 0; font-weight: 700; }
-    .goal-pill {
+      padding: 4px 12px;
       font-size: 12px;
-      background: rgba(22, 163, 74, 0.12);
-      color: var(--accent);
-      padding: 6px 10px;
-      border-radius: 999px;
       font-weight: 600;
-      max-width: 190px;
-      white-space: nowrap;
+      color: #cbd5e1;
+    }
+
+    .phone--light {
+      background: linear-gradient(180deg, #eef2ff 0%, #dce7f7 100%);
+      color: var(--text-dark);
+    }
+
+    .phone--light .status-bar {
+      color: var(--text-dark);
+    }
+
+    /* Hero + Floating Money */
+    .hero-card {
+      position: relative;
       overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    header { margin-bottom: 16px; }
-    .greeting { font-size: 14px; color: var(--text-muted); }
-    .name { font-size: 24px; font-weight: 700; margin-top: 2px; }
-
-    .balance-card {
-      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 18px;
+      background: radial-gradient(circle at 20% 15%, #2b4c7e 0%, #111827 55%, #090d16 100%);
       color: var(--text-light);
-      padding: 22px;
-      border-radius: 18px;
-      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.25);
-      margin-bottom: 18px;
-      transition: background 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .balance-header { display: flex; justify-content: space-between; align-items: center; }
-    .wallet-label { display: flex; align-items: center; gap: 8px; font-size: 14px; opacity: 0.95; }
-    .toggle-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 10px;
+
+    .hero-label {
       font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      color: #cbd5e1;
+      margin-bottom: 4px;
     }
-    .balance-val { font-size: 32px; font-weight: 800; margin-top: 12px; letter-spacing: 0.2px; }
-    .balance-sub { font-size: 12px; opacity: 0.85; margin-top: 6px; }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 18px 0 10px;
+    .hero-balance {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
     }
-    .section-title { font-size: 15px; font-weight: 700; margin: 0; }
-    .section-meta { font-size: 12px; color: var(--text-muted); }
 
-    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .summary-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat-box {
       border-radius: 14px;
+      padding: 8px 10px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-box--in {
+      background: rgba(22, 163, 74, 0.18);
+    }
+
+    .stat-box--out {
+      background: rgba(220, 38, 38, 0.18);
+    }
+
+    .stat-val {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-sub {
+      font-size: 10px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .money-stage {
+      position: relative;
+      height: 126px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.95) 72%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
       padding: 14px;
     }
-    .summary-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-    .summary-val { font-size: 18px; font-weight: 700; }
-    .val-income { color: var(--income); }
-    .val-expense { color: var(--expense); }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .input-group { margin-bottom: 12px; }
-    .input-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
+    .bill {
+      position: absolute;
+      padding: 6px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-main);
-      font-size: 15px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #ecfdf5;
+      background: linear-gradient(135deg, #10b981, #047857);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+      animation: floatBill 4.5s ease-in-out infinite;
     }
-    .btn-primary {
+
+    .bill.b1 { left: 16%; top: 16px; transform: rotate(-14deg); animation-delay: 0s; }
+    .bill.b2 { right: 16%; top: 24px; transform: rotate(16deg); animation-delay: -1.4s; }
+    .coin {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fde047, #ca8a04);
+      color: #422006;
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(250, 204, 21, 0.35);
+      animation: floatBill 3.8s ease-in-out infinite;
+    }
+
+    .coin.c1 { left: 36%; top: 10px; animation-delay: -0.7s; }
+    .coin.c2 { right: 34%; top: 48px; animation-delay: -2.2s; }
+
+    @keyframes floatBill {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-8px) rotate(6deg); }
+    }
+
+    .history-btn {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      padding: 12px;
       border: none;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
       font-weight: 700;
-      font-size: 15px;
+      background: #e2e8f0;
+      color: #0f172a;
       cursor: pointer;
+    }
+
+    .tx-card {
+      flex: 1;
+      border-radius: 26px;
+      padding: 16px;
+      background: rgba(238, 242, 255, 0.96);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
     }
 
     .tx-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 0;
+      padding: 8px 4px;
       border-bottom: 1px solid var(--border);
+      font-size: 13px;
     }
+
     .tx-item:last-child { border-bottom: none; }
-    .tx-desc { font-weight: 600; font-size: 14px; }
-    .tx-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .tx-amount { font-weight: 700; font-size: 14px; }
+    .tx-sub { font-size: 11px; color: var(--text-muted); }
+    .tx-amt { font-weight: 700; color: var(--accent-red); }
 
-    .page { display: none; }
-    .page.active { display: block; }
-
-    .bottom-nav-wrap {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      z-index: 50;
-    }
-    .bottom-nav {
-      max-width: 520px;
-      margin: 0 auto;
+    /* Right phone: Profile & Settings */
+    .profile-card {
+      background: var(--card-light);
+      border-radius: 24px;
+      padding: 16px;
       display: flex;
-      overflow-x: auto;
-      scrollbar-width: none;
-      gap: 4px;
-      padding: 8px 10px 10px;
-    }
-    .bottom-nav::-webkit-scrollbar { display: none; }
-    .nav-btn {
-      flex: 1 0 76px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+
+    .avatar-btn {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: #0f172a;
+      color: #fff;
       font-size: 11px;
-      font-weight: 600;
-      padding: 6px 4px;
-      border-radius: 10px;
       cursor: pointer;
     }
-    .nav-btn.active { color: var(--accent); background: rgba(22, 163, 74, 0.1); }
-    .nav-btn.center-btn {
-      background: var(--accent);
-      color: #fff;
-      border-radius: 999px;
-      flex: 0 0 64px;
-      justify-content: center;
+
+    .profile-meta { flex: 1; }
+    .name-input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+      padding: 2px 6px;
+      border-radius: 8px;
     }
-    .empty { text-align: center; color: var(--text-muted); font-size: 13px; padding: 16px 0; }
+    .name-input:focus {
+      outline: none;
+      background: #fff;
+      border-color: #94a3b8;
+    }
+
+    .edit-btn {
+      margin-top: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .group-card {
+      background: var(--card-light);
+      border-radius: 22px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    select, .ghost-btn {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .modal-history {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-history.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 18px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <h1 id="pageTitle">Beranda</h1>
-      <div class="goal-pill" id="goalBadge">Goal: Belum diatur</div>
-    </div>
+  <div class="showcase">
+    <!-- Layar 1: Ringkasan & Histori -->
+    <section class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>5G • 100%</span>
+      </div>
 
-    <!-- BERANDA -->
-    <section id="page-home" class="page active">
-      <header>
-        <div class="greeting">Selamat Datang</div>
-        <div class="name">Arip Pratama</div>
-      </header>
-
-      <div class="balance-card">
-        <div class="balance-header">
-          <div class="wallet-label">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
-              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
-            </svg>
-            <span>Saldo Tabungan</span>
+      <div class="hero-card">
+        <div class="hero-label">Total Keuangan</div>
+        <div class="hero-balance" id="totalBalance">Rp 24.850.700</div>
+        <div class="stats-row">
+          <div class="stat-box stat-box--in">
+            <div class="stat-val" id="incomeVal">▲ +3,1%</div>
+            <div class="stat-sub" id="incomeAmt">Pemasukan</div>
           </div>
-          <button class="toggle-btn" id="toggleBtn" onclick="toggleBalance()">Sembunyikan</button>
-        </div>
-        <div class="balance-val" id="displayBalance">Rp 0</div>
-        <div class="balance-sub">Total saldo aktif</div>
-      </div>
-
-      <div class="section-head">
-        <h2 class="section-title">Rangkuman Transaksi Hari Ini</h2>
-        <span class="section-meta" id="todayDateLabel"></span>
-      </div>
-      <div class="summary-grid">
-        <div class="summary-box">
-          <div class="summary-label">Pemasukan Harian</div>
-          <div class="summary-val val-income" id="todayIncome">Rp 0</div>
-        </div>
-        <div class="summary-box">
-          <div class="summary-label">Pengeluaran Harian</div>
-          <div class="summary-val val-expense" id="todayExpense">Rp 0</div>
+          <div class="stat-box stat-box--out">
+            <div class="stat-val" id="expenseVal">▼ -1,4%</div>
+            <div class="stat-sub" id="expenseAmt">Pengeluaran</div>
+          </div>
         </div>
       </div>
 
-      <div class="section-head">
-        <h2 class="section-title">Transaksi Terbaru Hari Ini</h2>
-        <span class="section-meta" onclick="switchPage('report')" style="cursor:pointer;color:var(--accent)">Lihat semua</span>
+      <div class="money-stage">
+        <div class="bill b1">IDR / USD</div>
+        <div class="bill b2">CASH</div>
+        <div class="coin c1">Rp</div>
+        <div class="coin c2">$</div>
+        <button class="history-btn" id="openHistoryBtn" type="button">Histori</button>
       </div>
-      <div class="card" id="todayTxList"></div>
+
+      <div class="tx-card">
+        <div class="tx-title">Transaksi Terbaru</div>
+        <div id="txList"></div>
+      </div>
     </section>
 
-    <!-- PENABUNG -->
-    <section id="page-savers" class="page">
-      <div class="card">
-        <h2 class="section-title" style="margin-bottom:10px">Ringkasan Penabung</h2>
-        <div class="tx-item">
-          <div>
-            <div class="tx-desc">Arip Pratama</div>
-            <div class="tx-meta">Akun utama aktif</div>
-          </div>
-          <div class="tx-amount val-income" id="saverBalance">Rp 0</div>
+    <!-- Layar 2: Profil & Preferensi -->
+    <section class="phone phone--light">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>5G • 100%</span>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar-wrap">
+          <img id="avatarImg" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="Foto Profil" />
+          <button class="avatar-btn" id="pickAvatarBtn" type="button" title="Ganti Foto">📷</button>
+          <input type="file" id="avatarInput" accept="image/*" hidden />
+        </div>
+        <div class="profile-meta">
+          <input id="profileName" class="name-input" type="text" value="Arip Pratama" aria-label="Nama Pengguna" />
+          <button class="edit-btn" id="saveProfileBtn" type="button">Edit Profil</button>
         </div>
       </div>
-    </section>
 
-    <!-- TRANSAKSI -->
-    <section id="page-tx" class="page">
-      <div class="card">
-        <h2 class="section-title" style="margin-bottom:12px">Catat Transaksi</h2>
-        <form id="txForm">
-          <div class="input-group">
-            <label for="type">Jenis Transaksi</label>
-            <select id="type">
-              <option value="income">Pemasukan (+)</option>
-              <option value="expense">Pengeluaran (-)</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label for="amount">Jumlah</label>
-            <input type="text" id="amount" inputmode="numeric" required oninput="formatAmountInput(this)" placeholder="Contoh: 20000" />
-          </div>
-          <div class="input-group">
-            <label for="desc">Keterangan / Nama</label>
-            <input type="text" id="desc" required placeholder="Contoh: Transfer / Setoran / Bensin" />
-          </div>
-          <button type="submit" class="btn-primary">Simpan Transaksi</button>
-        </form>
+      <div class="group-card">
+        <div class="group-label">Akun</div>
+        <div class="row-item"><span>Profil</span><span>›</span></div>
+        <div class="row-item"><span>Keamanan</span><span>›</span></div>
       </div>
-    </section>
 
-    <!-- LAPORAN -->
-    <section id="page-report" class="page">
-      <div class="card">
-        <h2 class="section-title" style="margin-bottom:8px">Semua Riwayat Transaksi</h2>
-        <div id="allTxList"></div>
-      </div>
-    </section>
-
-    <!-- PENGATURAN -->
-    <section id="page-settings" class="page">
-      <div class="card">
-        <h2 class="section-title" style="margin-bottom:12px">Tampilan & Goals</h2>
-        <div class="input-group">
-          <label for="themeSelect">Warna Latar Beranda</label>
-          <select id="themeSelect" onchange="setTheme(this.value)">
-            <option value="">Putih (Standar)</option>
-            <option value="yellow">Kuning</option>
-            <option value="orange">Oranye</option>
-            <option value="blue">Biru Muda</option>
-            <option value="dark">Gelap</option>
+      <div class="group-card">
+        <div class="group-label">Preferensi</div>
+        <div class="row-item">
+          <span>Notifikasi</span>
+          <button class="ghost-btn" id="notifToggle" type="button">Aktif</button>
+        </div>
+        <div class="row-item">
+          <span>Mata Uang</span>
+          <select id="currencySelect" aria-label="Pilih Mata Uang">
+            <option value="IDR" selected>Rp (Rupiah)</option>
+            <option value="USD">USD (Dolar)</option>
           </select>
         </div>
-        <div class="input-group">
-          <label for="cardSelect">Warna Kartu Saldo Tabungan</label>
-          <select id="cardSelect" onchange="setCardColor(this.value)">
-            <option value="green">Hijau</option>
-            <option value="blue">Biru</option>
-            <option value="purple">Ungu</option>
-            <option value="amber">Amber</option>
-            <option value="slate">Abu Gelap</option>
-          </select>
-        </div>
-        <div class="input-group">
-          <label for="favGoalInput">Goals Favorit</label>
-          <input type="text" id="favGoalInput" placeholder="Contoh: Dana Darurat / Upgrade Motor" oninput="saveGoal(this.value)" />
-        </div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-label">App</div>
+        <div class="row-item"><span>Dukungan</span><span>›</span></div>
+        <div class="row-item"><span>Tentang</span><span>›</span></div>
       </div>
     </section>
   </div>
 
-  <!-- BOTTOM NAV (5 MENU + BISA DIGESER) -->
-  <nav class="bottom-nav-wrap" aria-label="Navigasi Utama">
-    <div class="bottom-nav">
-      <button class="nav-btn active" data-page="home" onclick="switchPage('home')">
-        <span>⌂</span>
-        <span>Beranda</span>
-      </button>
-      <button class="nav-btn" data-page="savers" onclick="switchPage('savers')">
-        <span>👥</span>
-        <span>Penabung</span>
-      </button>
-      <button class="nav-btn center-btn" data-page="tx" onclick="switchPage('tx')">
-        <span>⇄</span>
-        <span>Transaksi</span>
-      </button>
-      <button class="nav-btn" data-page="report" onclick="switchPage('report')">
-        <span>▮▮</span>
-        <span>Laporan</span>
-      </button>
-      <button class="nav-btn" data-page="settings" onclick="switchPage('settings')">
-        <span>⚙</span>
-        <span>Pengaturan</span>
-      </button>
+  <div class="modal-history" id="historyModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong>Riwayat Transaksi</strong>
+        <button class="ghost-btn" id="closeHistoryBtn" type="button">Tutup</button>
+      </div>
+      <div id="modalTxList"></div>
     </div>
-  </nav>
+  </div>
 
   <script>
-    let db;
-    let balanceVisible = true;
-
-    const titles = {
-      home: "Beranda",
-      savers: "Penabung",
-      tx: "Transaksi",
-      report: "Laporan",
-      settings: "Pengaturan"
+    const USD_RATE = 16000;
+    const state = {
+      currency: "IDR",
+      balanceIDR: 24850700,
+      transactions: [
+        { title: "Belanja Harian", time: "2h ago", amountIDR: -199900 },
+        { title: "Langganan Musik", time: "1d ago", amountIDR: -54990 },
+        { title: "Kebutuhan Rumah", time: "2d ago", amountIDR: -74500 }
+      ]
     };
 
-    function getLocalDateKey() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
+    const totalBalanceEl = document.getElementById("totalBalance");
+    const txListEl = document.getElementById("txList");
+    const modalTxListEl = document.getElementById("modalTxList");
+    const currencySelect = document.getElementById("currencySelect");
+    const profileNameInput = document.getElementById("profileName");
+    const saveProfileBtn = document.getElementById("saveProfileBtn");
+    const avatarInput = document.getElementById("avatarInput");
+    const avatarImg = document.getElementById("avatarImg");
+    const pickAvatarBtn = document.getElementById("pickAvatarBtn");
+    const notifToggle = document.getElementById("notifToggle");
+    const historyModal = document.getElementById("historyModal");
 
-    function formatRupiah(num) {
-      return "Rp " + (Number(num) || 0).toLocaleString("id-ID");
-    }
-
-    function formatAmountInput(el) {
-      const digits = el.value.replace(/\D/g, "");
-      el.value = digits ? formatRupiah(parseInt(digits, 10)) : "";
-    }
-
-    function parseAmount(str) {
-      const digits = String(str || "").replace(/\D/g, "");
-      return digits ? parseInt(digits, 10) : 0;
-    }
-
-    function switchPage(page) {
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById("page-" + page).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.page === page && !b.classList.contains("center-btn"));
-      });
-      document.getElementById("pageTitle").textContent = titles[page] || "KeuanganKu";
-    }
-
-    function toggleBalance() {
-      balanceVisible = !balanceVisible;
-      document.getElementById("toggleBtn").textContent = balanceVisible ? "Sembunyikan" : "Lihat";
-      render();
-    }
-
-    function setTheme(val) {
-      if (val) document.documentElement.setAttribute("data-theme", val);
-      else document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("keuanganku_theme", val);
-    }
-
-    function setCardColor(val) {
-      document.documentElement.setAttribute("data-card", val || "green");
-      localStorage.setItem("keuanganku_card", val || "green");
-    }
-
-    function saveGoal(val) {
-      const trimmed = val.trim();
-      localStorage.setItem("keuanganku_fav_goal", trimmed);
-      updateGoalBadge(trimmed);
-    }
-
-    function updateGoalBadge(val) {
-      document.getElementById("goalBadge").textContent = val ? `Goal: ${val}` : "Goal: Belum diatur";
-    }
-
-    function loadPreferences() {
-      const theme = localStorage.getItem("keuanganku_theme") || "";
-      const card = localStorage.getItem("keuanganku_card") || "green";
-      const goal = localStorage.getItem("keuanganku_fav_goal") || "";
-      setTheme(theme);
-      setCardColor(card);
-      document.getElementById("themeSelect").value = theme;
-      document.getElementById("cardSelect").value = card;
-      document.getElementById("favGoalInput").value = goal;
-      updateGoalBadge(goal);
-    }
-
-    const req = indexedDB.open("KeuanganKuPWA_DB", 1);
-    req.onupgradeneeded = e => {
-      db = e.target.result;
-      if (!db.objectStoreNames.contains("transactions")) {
-        db.createObjectStore("transactions", { keyPath: "id", autoIncrement: true });
+    function formatMoney(amountIDR) {
+      if (state.currency === "USD") {
+        const val = amountIDR / USD_RATE;
+        return (val < 0 ? "-" : "") + "$" + Math.abs(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
-    };
-    req.onsuccess = e => {
-      db = e.target.result;
-      loadPreferences();
-      render();
-    };
-
-    document.getElementById("txForm").addEventListener("submit", e => {
-      e.preventDefault();
-      if (!db) return;
-      const type = document.getElementById("type").value;
-      const amount = parseAmount(document.getElementById("amount").value);
-      const desc = document.getElementById("desc").value.trim();
-      if (!amount || !desc) return;
-
-      const now = new Date();
-      const tx = {
-        type,
-        amount,
-        desc,
-        dateKey: getLocalDateKey(),
-        timestamp: now.toLocaleString("id-ID", {
-          day: "2-digit", month: "long", year: "numeric",
-          hour: "2-digit", minute: "2-digit", second: "2-digit"
-        })
-      };
-
-      const store = db.transaction("transactions", "readwrite").objectStore("transactions");
-      store.add(tx).onsuccess = () => {
-        document.getElementById("amount").value = "";
-        document.getElementById("desc").value = "";
-        render();
-        switchPage("home");
-      };
-    });
-
-    function renderTxRow(item) {
-      const isIncome = item.type === "income";
-      return `
-        <div class="tx-item">
-          <div>
-            <div class="tx-desc">${item.desc}</div>
-            <div class="tx-meta">${item.timestamp}</div>
-          </div>
-          <div class="tx-amount ${isIncome ? "val-income" : "val-expense"}">
-            ${isIncome ? "+" : "-"}${formatRupiah(item.amount)}
-          </div>
-        </div>
-      `;
+      return (amountIDR < 0 ? "-" : "") + "Rp " + Math.abs(amountIDR).toLocaleString("id-ID");
     }
 
     function render() {
-      if (!db) return;
-      const todayKey = getLocalDateKey();
-      document.getElementById("todayDateLabel").textContent = new Date().toLocaleDateString("id-ID", {
-        day: "numeric", month: "short", year: "numeric"
-      });
-
-      const store = db.transaction("transactions", "readonly").objectStore("transactions");
-      store.getAll().onsuccess = e => {
-        const rows = (e.target.result || []).sort((a, b) => b.id - a.id);
-        let totalBalance = 0;
-        let todayIncome = 0;
-        let todayExpense = 0;
-        const todayRows = [];
-
-        rows.forEach(r => {
-          if (r.type === "income") totalBalance += r.amount;
-          else totalBalance -= r.amount;
-
-          if (r.dateKey === todayKey) {
-            if (r.type === "income") todayIncome += r.amount;
-            else todayExpense += r.amount;
-            todayRows.push(r);
-          }
-        });
-
-        document.getElementById("displayBalance").textContent =
-          balanceVisible ? formatRupiah(totalBalance) : "Rp •••••••";
-        document.getElementById("saverBalance").textContent = formatRupiah(totalBalance);
-        document.getElementById("todayIncome").textContent = formatRupiah(todayIncome);
-        document.getElementById("todayExpense").textContent = formatRupiah(todayExpense);
-
-        const todayEl = document.getElementById("todayTxList");
-        todayEl.innerHTML = todayRows.length
-          ? todayRows.map(renderTxRow).join("")
-          : `<div class="empty">Belum ada transaksi hari ini. Rangkuman otomatis mereset tiap pergantian hari.</div>`;
-
-        const allEl = document.getElementById("allTxList");
-        allEl.innerHTML = rows.length
-          ? rows.map(renderTxRow).join("")
-          : `<div class="empty">Belum ada transaksi tersimpan.</div>`;
-      };
+      totalBalanceEl.textContent = formatMoney(state.balanceIDR);
+      const html = state.transactions.map((t) => `
+        <div class="tx-item">
+          <div>
+            <div>${t.title}</div>
+            <div class="tx-sub">${t.time}</div>
+          </div>
+          <div class="tx-amt">${formatMoney(t.amountIDR)}</div>
+        </div>
+      `).join("");
+      txListEl.innerHTML = html;
+      modalTxListEl.innerHTML = html;
     }
 
-    loadPreferences();
+    currencySelect.addEventListener("change", (e) => {
+      state.currency = e.target.value;
+      render();
+    });
+
+    saveProfileBtn.addEventListener("click", () => {
+      profileNameInput.focus();
+      const clean = profileNameInput.value.trim();
+      if (clean) localStorage.setItem("keuanganku_name", clean);
+      saveProfileBtn.textContent = "Tersimpan";
+      setTimeout(() => (saveProfileBtn.textContent = "Edit Profil"), 1200);
+    });
+
+    pickAvatarBtn.addEventListener("click", () => avatarInput.click());
+    avatarInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        avatarImg.src = reader.result;
+        localStorage.setItem("keuanganku_avatar", reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    notifToggle.addEventListener("click", () => {
+      notifToggle.textContent = notifToggle.textContent === "Aktif" ? "Nonaktif" : "Aktif";
+    });
+
+    document.getElementById("openHistoryBtn").addEventListener("click", () => historyModal.classList.add("open"));
+    document.getElementById("closeHistoryBtn").addEventListener("click", () => historyModal.classList.remove("open"));
+
+    const savedName = localStorage.getItem("keuanganku_name");
+    const savedAvatar = localStorage.getItem("keuanganku_avatar");
+    if (savedName) profileNameInput.value = savedName;
+    if (savedAvatar) avatarImg.src = savedAvatar;
+
+    render();
   </script>
 </body>
 </html>
