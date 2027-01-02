@@ -327,8 +327,8 @@
       margin-top: 8px;
       border: none;
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 12px;
+      padding: 5px 12px;
+      font-size: 11px;
       font-weight: 700;
       background: var(--blue-accent);
       color: #fff;
@@ -347,7 +347,7 @@
     }
     .setting-row:last-child { border-bottom: none; }
 
-    select, .pill-btn {
+    select {
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
@@ -356,6 +356,33 @@
       font-weight: 700;
       color: var(--text-main);
       cursor: pointer;
+    }
+
+    /* Toggle Switch */
+    .switch-wrap {
+      position: relative;
+      width: 50px;
+      height: 26px;
+      background-color: #cbd5e1;
+      border-radius: 13px;
+      transition: background-color 0.25s ease;
+      cursor: pointer;
+    }
+    .switch-wrap.active {
+      background-color: var(--blue-accent);
+    }
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background-color: #fff;
+      border-radius: 50%;
+      transition: transform 0.25s ease;
+    }
+    .switch-wrap.active .switch-thumb {
+      transform: translateX(24px);
     }
 
     /* Bottom 2-Tab Bar */
@@ -485,7 +512,7 @@
               <input type="file" id="avatarFile" accept="image/*" hidden />
             </div>
             <div style="flex:1;">
-              <input id="nameInput" class="name-field" type="text" value="Arip Pratama" aria-label="Nama Profil" />
+              <input id="nameInput" class="name-field" type="text" value="Arip Pratama" maxlength="12" aria-label="Nama Profil" />
               <button class="save-btn" id="saveProfile" type="button">Edit Profil</button>
             </div>
           </div>
@@ -502,7 +529,9 @@
           </div>
           <div class="setting-row">
             <span>Notifikasi</span>
-            <button class="pill-btn" id="notifBtn" type="button">Aktif</button>
+            <div class="switch-wrap active" id="notifSwitch" role="switch" aria-checked="true">
+              <div class="switch-thumb"></div>
+            </div>
           </div>
         </div>
 
@@ -535,19 +564,20 @@
         <input type="hidden" id="txAmount" value="" />
       </div>
       <button class="submit-btn" id="saveTxBtn" type="button">Simpan Transaksi</button>
-      <button class="pill-btn" id="closeModal" type="button" style="background:#f1f5f9;border:0;">Batal</button>
+      <button id="closeModal" type="button" style="background:#f1f5f9;border:0;border-radius:10px;padding:8px;font-size:12px;cursor:pointer;margin-top:4px;">Batal</button>
     </div>
   </div>
 
   <script>
     const USD_RATE = 16000;
-    const state = {
+    const state = JSON.parse(localStorage.getItem("keuanganku_state")) || {
       currency: "IDR",
       balanceIDR: 0,
       incomeIDR: 0,
       expenseIDR: 0,
       modalType: "income",
-      tx: []
+      tx: [],
+      notifications: true
     };
 
     const fmt = (idr) => {
@@ -560,6 +590,10 @@
       }
       return `${prefix}Rp ${abs.toLocaleString("id-ID")}`;
     };
+
+    function saveState() {
+      localStorage.setItem("keuanganku_state", JSON.stringify(state));
+    }
 
     function render() {
       document.getElementById("currencyBadge").textContent = state.currency === "USD" ? "USD ($)" : "Rp (IDR)";
@@ -606,6 +640,7 @@
       }
       
       state.tx = state.tx.filter(t => t.id !== id);
+      saveState();
       render();
     };
 
@@ -621,8 +656,10 @@
 
     // Currency
     const currencySelect = document.getElementById("currencySelect");
+    currencySelect.value = state.currency;
     currencySelect.addEventListener("change", (e) => {
       state.currency = e.target.value;
+      saveState();
       render();
     });
 
@@ -669,10 +706,17 @@
       reader.readAsDataURL(file);
     });
 
-    // Notification toggle
-    const notifBtn = document.getElementById("notifBtn");
-    notifBtn.addEventListener("click", () => {
-      notifBtn.textContent = notifBtn.textContent === "Aktif" ? "Nonaktif" : "Aktif";
+    // Toggle Notification
+    const notifSwitch = document.getElementById("notifSwitch");
+    if (!state.notifications) {
+      notifSwitch.classList.remove("active");
+      notifSwitch.setAttribute("aria-checked", "false");
+    }
+    notifSwitch.addEventListener("click", () => {
+      state.notifications = !notifSwitch.classList.contains("active");
+      notifSwitch.classList.toggle("active", state.notifications);
+      notifSwitch.setAttribute("aria-checked", state.notifications);
+      saveState();
     });
 
     // Modal Add Transaction
@@ -714,6 +758,7 @@
       txAmountDisplay.value = "";
       txAmount.value = "";
       modal.classList.remove("open");
+      saveState();
       render();
     });
 
