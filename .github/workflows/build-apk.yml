@@ -32,7 +32,8 @@ jobs:
           cat <<'EOF' > www/index.html
           <!doctype html>
           <meta charset="utf-8">
-          <script>location.replace("https://aripe12244.github.io/Keuangan-Ku/");</script>
+                    <p>Memuat KeuanganKu...</p>
+
           EOF
           npx cap add android
 
