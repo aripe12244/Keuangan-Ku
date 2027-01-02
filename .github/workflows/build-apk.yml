@@ -48,11 +48,19 @@ jobs:
           }
           EOF
           npx cap add android
-                    MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if ! grep -q "POST_NOTIFICATIONS" "$MANIFEST"; then
-            sed -i 's/<manifest/<manifest xmlns:android="http:\/\/schemas.android.com\/apk\/res\/android"/' "$MANIFEST"
-            sed -i '/<application/i <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />' "$MANIFEST"
-          fi
+          
+          python3 - <<'EOF'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          xml = p.read_text(encoding="utf-8")
+          perm = '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n'
+          if "POST_NOTIFICATIONS" not in xml:
+              if "xmlns:android=" not in xml:
+                  xml = xml.replace("<manifest", '<manifest xmlns:android="http://schemas.android.com/apk/res/android"', 1)
+              xml = xml.replace("<application", perm + "    <application", 1)
+              p.write_text(xml, encoding="utf-8")
+          EOF
+       
 
           npx cap sync android
 
