@@ -8,14 +8,15 @@
     :root {
       --bg-outer: linear-gradient(135deg, #e7e4f6 0%, #d8e5f5 50%, #ece6f8 100%);
       --bg-app: linear-gradient(180deg, #eef2ff 0%, #dce7f7 100%);
-      --surface: rgba(255, 255, 255, 0.86);
+      --surface: rgba(255, 255, 255, 0.88);
       --text-main: #0f172a;
       --text-muted: #64748b;
       --border: rgba(148, 163, 184, 0.25);
-      --green-bg: rgba(22, 163, 74, 0.14);
+      --green-bg: rgba(22, 163, 74, 0.16);
       --green-text: #15803d;
-      --red-bg: rgba(220, 38, 38, 0.14);
+      --red-bg: rgba(220, 38, 38, 0.16);
       --red-text: #b91c1c;
+      --blue-accent: #2563eb;
     }
 
     * {
@@ -31,25 +32,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
 
     .app-shell {
       width: 100%;
       max-width: 400px;
-      height: 760px;
-      max-height: 94vh;
+      height: 780px;
+      max-height: 96vh;
       border-radius: 36px;
       background: var(--bg-app);
       box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.8);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
     .topbar {
-      padding: 18px 20px 10px;
+      padding: 20px 20px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,9 +66,9 @@
     .currency-pill {
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid var(--border);
       color: var(--text-main);
     }
@@ -81,9 +82,10 @@
     .view {
       display: none;
       height: 100%;
-      padding: 6px 18px 14px;
+      padding: 4px 18px 12px;
       flex-direction: column;
       gap: 12px;
+      overflow-y: auto;
     }
 
     .view.active {
@@ -100,12 +102,6 @@
       overflow: hidden;
     }
 
-    .hero-greeting {
-      font-size: 12px;
-      opacity: 0.85;
-      margin-bottom: 4px;
-    }
-
     .hero-label {
       font-size: 12px;
       color: #cbd5e1;
@@ -115,7 +111,7 @@
       font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.5px;
-      margin: 2px 0 12px;
+      margin: 4px 0 12px;
       position: relative;
       z-index: 2;
     }
@@ -130,36 +126,23 @@
 
     .mini-box {
       border-radius: 14px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    .mini-box.in {
-      background: rgba(34, 197, 94, 0.22);
-    }
+    .mini-box.in { background: rgba(34, 197, 94, 0.24); }
+    .mini-box.out { background: rgba(239, 68, 68, 0.24); }
 
-    .mini-box.out {
-      background: rgba(239, 68, 68, 0.22);
-    }
-
-    .mini-title {
-      font-size: 10px;
-      opacity: 0.9;
-    }
-
-    .mini-val {
-      font-size: 12px;
-      font-weight: 700;
-      margin-top: 1px;
-    }
+    .mini-title { font-size: 10px; opacity: 0.9; }
+    .mini-val { font-size: 12px; font-weight: 700; margin-top: 2px; }
 
     .float-layer {
       position: relative;
-      height: 112px;
+      height: 110px;
       border-radius: 22px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(14, 165, 233, 0.18));
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(14, 165, 233, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.6);
       overflow: hidden;
       display: flex;
       align-items: flex-end;
@@ -179,8 +162,8 @@
       animation: floaty 4.2s ease-in-out infinite;
     }
 
-    .bill.b1 { left: 12%; top: 14px; animation-delay: 0s; }
-    .bill.b2 { right: 12%; top: 20px; animation-delay: -1.6s; }
+    .bill.b1 { left: 12%; top: 12px; animation-delay: 0s; }
+    .bill.b2 { right: 12%; top: 18px; animation-delay: -1.6s; }
 
     .coin {
       position: absolute;
@@ -197,12 +180,12 @@
       animation: floaty 3.5s ease-in-out infinite;
     }
 
-    .coin.c1 { left: 36%; top: 10px; animation-delay: -0.9s; }
-    .coin.c2 { right: 34%; top: 38px; animation-delay: -2.1s; }
+    .coin.c1 { left: 35%; top: 10px; animation-delay: -0.9s; }
+    .coin.c2 { right: 33%; top: 36px; animation-delay: -2.1s; }
 
     @keyframes floaty {
-      0%, 100% { transform: translateY(0) rotate(-5deg); }
-      50% { transform: translateY(-7px) rotate(5deg); }
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
     }
 
     .history-btn {
@@ -219,6 +202,31 @@
       cursor: pointer;
     }
 
+    /* Actions Bar */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .action-btn:active { opacity: 0.85; }
+    .btn-inc { background: var(--green-bg); color: var(--green-text); border: 1px solid rgba(21, 128, 61, 0.25); }
+    .btn-exp { background: var(--red-bg); color: var(--red-text); border: 1px solid rgba(185, 28, 28, 0.25); }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -230,41 +238,53 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 0;
+      justify-content: flex-start;
+      gap: 8px;
     }
 
     .section-title {
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 6px;
     }
 
     .tx-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 7px 0;
+      padding: 8px 0;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
     }
 
     .tx-row:last-child { border-bottom: none; }
     .tx-meta { font-size: 11px; color: var(--text-muted); }
-    .tx-neg { font-weight: 700; color: var(--red-text); }
+    .tx-amt { font-weight: 700; }
+    .amt-inc { color: var(--green-text); }
+    .amt-exp { color: var(--red-text); }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px;
+      margin-left: 10px;
+    }
+    .del-btn:hover { color: var(--red-text); }
 
     /* Settings View */
     .profile-box {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .avatar-wrap {
       position: relative;
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       flex-shrink: 0;
     }
 
@@ -308,7 +328,7 @@
       padding: 7px 14px;
       font-size: 12px;
       font-weight: 700;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      background: var(--blue-accent);
       color: #fff;
       cursor: pointer;
     }
@@ -323,7 +343,6 @@
       font-weight: 600;
       color: var(--text-main);
     }
-
     .setting-row:last-child { border-bottom: none; }
 
     select, .pill-btn {
@@ -343,7 +362,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       padding: 10px 16px 16px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       border-top: 1px solid var(--border);
     }
 
@@ -367,26 +386,44 @@
       color: #fff;
     }
 
-    /* History Modal */
+    /* Modal Form */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      align-items: center;
+      background: rgba(15, 23, 42, 0.6);
+      align-items: flex-end;
       justify-content: center;
-      padding: 18px;
-      z-index: 40;
+      z-index: 50;
     }
 
     .modal.open { display: flex; }
 
     .modal-card {
       width: 100%;
-      max-width: 360px;
+      max-width: 400px;
       background: #fff;
-      border-radius: 24px;
-      padding: 18px;
+      border-radius: 32px 32px 0 0;
+      padding: 24px;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .form-group input { padding: 10px; border-radius: 12px; border: 1px solid var(--border); font-size: 14px; }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 12px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -401,7 +438,6 @@
       <!-- TAB 1: BERANDA -->
       <section class="view active" id="view-home">
         <div class="hero">
-          <div class="hero-greeting">Halo, <span id="greetingName">Arip Pratama</span></div>
           <div class="hero-label">Total Keuangan</div>
           <div class="hero-balance" id="totalBalance">Rp 24.850.700</div>
           <div class="mini-stats">
@@ -424,8 +460,14 @@
           <button class="history-btn" id="openHistory" type="button">Histori</button>
         </div>
 
+        <!-- Action Row -->
+        <div class="action-row">
+          <button class="action-btn btn-inc" id="openIncModal" type="button">+ Tambah Pemasukan</button>
+          <button class="action-btn btn-exp" id="openExpModal" type="button">+ Tambah Pengeluaran</button>
+        </div>
+
         <div class="card tx-card">
-          <div class="section-title">Histori Terbaru</div>
+          <div class="section-title">Transaksi Terbaru</div>
           <div id="homeTxList"></div>
         </div>
       </section>
@@ -477,14 +519,20 @@
     </nav>
   </main>
 
-  <!-- MODAL HISTORI -->
-  <div class="modal" id="historyModal">
+  <!-- MODAL ADD TRANSACTION -->
+  <div class="modal" id="txModal">
     <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong>Histori Transaksi</strong>
-        <button class="pill-btn" id="closeHistory" type="button">Tutup</button>
+      <h3 id="modalTitle">Tambah Transaksi</h3>
+      <div class="form-group">
+        <label>Keterangan</label>
+        <input type="text" id="txName" placeholder="Contoh: Belanja Bulanan" required />
       </div>
-      <div id="modalTxList"></div>
+      <div class="form-group">
+        <label>Jumlah</label>
+        <input type="number" id="txAmount" placeholder="Contoh: 50000" required />
+      </div>
+      <button class="submit-btn" id="saveTxBtn" type="button">Simpan Transaksi</button>
+      <button class="pill-btn" id="closeModal" type="button" style="background:#f1f5f9;border:0;">Batal</button>
     </div>
   </div>
 
@@ -495,17 +543,18 @@
       balanceIDR: 24850700,
       incomeIDR: 770000,
       expenseIDR: 329390,
+      modalType: "income",
       tx: [
-        { label: "Belanja Harian", time: "2j lalu", amtIDR: -199900 },
-        { label: "Langganan Digital", time: "1h lalu", amtIDR: -54990 },
-        { label: "Kebutuhan Rumah", time: "2h lalu", amtIDR: -74500 }
+        { id: 1, label: "Belanja Harian", time: "2j lalu", amtIDR: -199900 },
+        { id: 2, label: "Langganan Digital", time: "1h lalu", amtIDR: -54990 },
+        { id: 3, label: "Gaji Freelance", time: "3j lalu", amtIDR: 250000 }
       ]
     };
 
-    const fmt = (idr, signed = false) => {
+    const fmt = (idr) => {
       const neg = idr < 0;
       const abs = Math.abs(idr);
-      const prefix = neg ? "-" : (signed ? "+" : "");
+      const prefix = neg ? "-" : "+";
       if (state.currency === "USD") {
         const usd = abs / USD_RATE;
         return `${prefix}$${usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -515,23 +564,46 @@
 
     function render() {
       document.getElementById("currencyBadge").textContent = state.currency === "USD" ? "USD ($)" : "Rp (IDR)";
-      document.getElementById("totalBalance").textContent = fmt(state.balanceIDR);
-      document.getElementById("incomeStat").textContent = `▲ +3,1% • ${fmt(state.incomeIDR)}`;
-      document.getElementById("expenseStat").textContent = `▼ -1,4% • ${fmt(state.expenseIDR)}`;
+      document.getElementById("totalBalance").textContent = state.currency === "USD" 
+        ? `$${(state.balanceIDR/USD_RATE).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2})}` 
+        : `Rp ${state.balanceIDR.toLocaleString("id-ID")}`;
+        
+      document.getElementById("incomeStat").textContent = `▲ +3,1% • ${fmt(state.incomeIDR).replace("+", "")}`;
+      document.getElementById("expenseStat").textContent = `▼ -1,4% • ${fmt(state.expenseIDR).replace("+", "")}`;
 
-      const listHtml = state.tx.map((item) => `
-        <div class="tx-row">
-          <div>
-            <div>${item.label}</div>
-            <div class="tx-meta">${item.time}</div>
+      const listHtml = state.tx.map((item) => {
+        const isInc = item.amtIDR >= 0;
+        return `
+          <div class="tx-row">
+            <div>
+              <div style="font-weight:600;">${item.label}</div>
+              <div class="tx-meta">${item.time}</div>
+            </div>
+            <div style="display:flex; align-items:center;">
+              <span class="tx-amt ${isInc ? 'amt-inc' : 'amt-exp'}">${fmt(item.amtIDR)}</span>
+              <button class="del-btn" onclick="deleteTx(${item.id})" title="Hapus">✕</button>
+            </div>
           </div>
-          <div class="tx-neg">${fmt(item.amtIDR, true)}</div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       document.getElementById("homeTxList").innerHTML = listHtml;
-      document.getElementById("modalTxList").innerHTML = listHtml;
     }
+
+    window.deleteTx = function(id) {
+      const item = state.tx.find(t => t.id === id);
+      if (!item) return;
+      
+      state.balanceIDR -= item.amtIDR;
+      if (item.amtIDR >= 0) {
+        state.incomeIDR -= item.amtIDR;
+      } else {
+        state.expenseIDR += item.amtIDR;
+      }
+      
+      state.tx = state.tx.filter(t => t.id !== id);
+      render();
+    };
 
     // Switch 2 tabs
     document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -552,7 +624,6 @@
 
     // Profile name & photo
     const nameInput = document.getElementById("nameInput");
-    const greetingName = document.getElementById("greetingName");
     const saveProfile = document.getElementById("saveProfile");
     const avatarFile = document.getElementById("avatarFile");
     const avatarPreview = document.getElementById("avatarPreview");
@@ -561,7 +632,6 @@
       nameInput.focus();
       const val = nameInput.value.trim();
       if (val) {
-        greetingName.textContent = val;
         localStorage.setItem("keuanganku_name", val);
       }
       saveProfile.textContent = "Tersimpan";
@@ -586,18 +656,57 @@
       notifBtn.textContent = notifBtn.textContent === "Aktif" ? "Nonaktif" : "Aktif";
     });
 
-    // Modal
-    const historyModal = document.getElementById("historyModal");
-    document.getElementById("openHistory").addEventListener("click", () => historyModal.classList.add("open"));
-    document.getElementById("closeHistory").addEventListener("click", () => historyModal.classList.remove("open"));
+    // Modal Add Transaction
+    const modal = document.getElementById("txModal");
+    document.getElementById("openIncModal").addEventListener("click", () => {
+      state.modalType = "income";
+      document.getElementById("modalTitle").textContent = "Tambah Pemasukan";
+      document.getElementById("saveTxBtn").style.backgroundColor = "var(--green-text)";
+      modal.classList.add("open");
+    });
+
+    document.getElementById("openExpModal").addEventListener("click", () => {
+      state.modalType = "expense";
+      document.getElementById("modalTitle").textContent = "Tambah Pengeluaran";
+      document.getElementById("saveTxBtn").style.backgroundColor = "var(--red-text)";
+      modal.classList.add("open");
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("saveTxBtn").addEventListener("click", () => {
+      const label = document.getElementById("txName").value.trim();
+      const amount = parseFloat(document.getElementById("txAmount").value);
+      if (!label || isNaN(amount) || amount <= 0) return;
+
+      const amtIDR = state.modalType === "income" ? amount : -amount;
+      state.tx.unshift({
+        id: Date.now(),
+        label,
+        time: "Baru saja",
+        amtIDR
+      });
+
+      state.balanceIDR += amtIDR;
+      if (amtIDR >= 0) state.incomeIDR += amtIDR;
+      else state.expenseIDR += Math.abs(amtIDR);
+
+      document.getElementById("txName").value = "";
+      document.getElementById("txAmount").value = "";
+      modal.classList.remove("open");
+      render();
+    });
 
     const savedName = localStorage.getItem("keuanganku_name");
     const savedAvatar = localStorage.getItem("keuanganku_avatar");
     if (savedName) {
       nameInput.value = savedName;
-      greetingName.textContent = savedName;
     }
     if (savedAvatar) avatarPreview.src = savedAvatar;
+
+    document.getElementById("openHistory").addEventListener("click", () => {
+        alert("Riwayat transaksi sudah ditampilkan langsung di bawah.");
+    });
 
     render();
   </script>
