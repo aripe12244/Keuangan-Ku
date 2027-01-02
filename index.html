@@ -774,6 +774,56 @@
     });
 
     render();
+      (function () {
+    const targetCard = document.querySelector(".balance-card, .total-card, #totalCard, .hero-card, .summary-card");
+    const swatches = document.querySelectorAll(".theme-swatch");
+    const toggleCustomBtn = document.getElementById("toggleCustomTheme");
+    const customPanel = document.getElementById("customThemePanel");
+    const colorStart = document.getElementById("colorStart");
+    const colorEnd = document.getElementById("colorEnd");
+    const applyCustomBtn = document.getElementById("applyCustomTheme");
+    const STORAGE_KEY = "keuanganku_card_gradient";
+
+    if (!swatches.length) return;
+
+    function applyGradient(gradient, activeBtn = null) {
+      if (targetCard) targetCard.style.background = gradient;
+      swatches.forEach((btn) => btn.classList.remove("active"));
+      if (activeBtn) activeBtn.classList.add("active");
+      localStorage.setItem(STORAGE_KEY, gradient);
+    }
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      let matchedBtn = null;
+      swatches.forEach((btn) => {
+        if (btn.dataset.gradient === saved) matchedBtn = btn;
+      });
+      applyGradient(saved, matchedBtn);
+    }
+
+    swatches.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (customPanel) customPanel.classList.remove("show");
+        applyGradient(btn.dataset.gradient, btn);
+      });
+    });
+
+    if (toggleCustomBtn && customPanel) {
+      toggleCustomBtn.addEventListener("click", () => {
+        customPanel.classList.toggle("show");
+      });
+    }
+
+    if (applyCustomBtn && colorStart && colorEnd) {
+      applyCustomBtn.addEventListener("click", () => {
+        const customGrad = `linear-gradient(135deg, ${colorStart.value} 0%, ${colorEnd.value} 100%)`;
+        applyGradient(customGrad, null);
+        if (customPanel) customPanel.classList.remove("show");
+      });
+    }
+  })();
+
   </script>
 </body>
 </html>
